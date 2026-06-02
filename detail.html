@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết xe máy - THỊNH VƯỢNG PHÁT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 relative overflow-x-hidden">
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(239,68,68,0.18),_transparent_24%),radial-gradient(circle_at_bottom,_rgba(14,116,144,0.12),_transparent_22%)]"></div>
+    <div class="border-b border-white/10 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/logo/Logo.png " alt="Logo Thịnh Vượng Phát" class="w-12 h-12 rounded-xl bg-white object-contain p-1 border border-red-600">
+                <div>
+                    <p class="text-lg font-bold tracking-wide">THỊNH VƯỢNG PHÁT</p>
+                    <p class="text-[10px] uppercase tracking-[0.28em] text-slate-400">Showroom Xe Máy Uy Tín</p>
+                </div>
+            </a>
+            <a href="index.html" class="text-sm text-slate-300 hover:text-white">← Về trang chủ</a>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-10">
+        <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8">
+            <section class="space-y-6">
+                <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-white/10 overflow-hidden shadow-2xl shadow-black/50 ring-1 ring-white/10">
+                    <div class="p-5 border-b border-red-500/10 bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-950/85">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p id="badge" class="inline-flex rounded-full bg-red-500/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-red-100"></p>
+                                <p id="brandLabel" class="mt-3 text-xs uppercase tracking-[0.28em] text-white/80 font-semibold"></p>
+                                <h1 id="productName" class="text-4xl md:text-5xl font-black mt-2 text-white tracking-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]"></h1>
+                            </div>
+                            <span id="productType" class="rounded-full bg-red-600/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-white shadow-lg shadow-red-950/40"></span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="relative overflow-hidden rounded-2xl border border-white/10 shadow-inner shadow-black/40">
+                            <img id="mainImage" src="" alt="" class="w-full h-[500px] object-cover brightness-[0.88] contrast-[1.05] saturate-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/10 pointer-events-none"></div>
+                        </div>
+                        <div id="thumbnailList" class="grid grid-cols-3 gap-3 mt-4"></div>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/95 border border-white/10 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm uppercase tracking-[0.24em] text-red-300">Tùy chọn màu sắc</p>
+                            <h2 class="text-2xl font-bold mt-2 text-white">Chọn phong cách của bạn</h2>
+                        </div>
+                    </div>
+                    <div id="colorPicker" class="flex flex-wrap gap-4"></div>
+                    <p id="selectedColorName" class="mt-3 text-sm text-slate-400 font-medium"></p>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/95 border border-white/10 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm uppercase tracking-[0.24em] text-red-300">Mô tả sản phẩm</p>
+                            <h2 class="text-2xl font-bold mt-2 text-white">Thiết kế & trải nghiệm</h2>
+                        </div>
+                        <span class="rounded-full bg-red-600/20 px-3 py-1 text-xs font-semibold text-red-100">Đánh giá cao</span>
+                    </div>
+                    <p id="description" class="text-white/85 leading-relaxed text-base"></p>
+                </div>
+
+                <div class="rounded-3xl bg-slate-900/95 border border-white/10 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10 overflow-hidden">
+                    <div class="mb-6">
+                        <p class="text-sm uppercase tracking-[0.24em] text-red-300">Thông số kỹ thuật</p>
+                        <h2 class="text-2xl font-bold mt-2 text-white">Chi tiết kỹ thuật</h2>
+                    </div>
+                    <div id="specsTable" class="divide-y divide-white/5"></div>
+                </div>
+            </section>
+
+            <aside class="space-y-6">
+                <section class="rounded-3xl bg-slate-900/95 border border-white/10 p-6 shadow-2xl shadow-black/40 ring-1 ring-white/10">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.24em] text-red-300">Giá niêm yết</p>
+                            <p id="price" class="text-4xl md:text-5xl font-black text-red-300 mt-2 drop-shadow-[0_2px_0_rgba(0,0,0,0.24)]"></p>
+                            <p id="oldPrice" class="text-sm text-slate-300 line-through mt-1"></p>
+                        </div>
+                        <div class="rounded-full bg-green-500/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-green-200">Ưu đãi đặc biệt</div>
+                    </div>
+
+                    <div class="mt-6 grid gap-3">
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Dòng xe</p>
+                                <p id="summaryType" class="font-bold mt-1 text-white"></p>
+                            </div>
+                            <i class="fa-solid fa-motorcycle text-red-300"></i>
+                        </div>
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Bảo hành</p>
+                                <p id="warranty" class="font-bold mt-1 text-white"></p>
+                            </div>
+                            <i class="fa-solid fa-shield-halved text-red-300"></i>
+                        </div>
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Hỗ trợ tài chính</p>
+                                <p id="financing" class="font-bold mt-1 text-white"></p>
+                            </div>
+                            <i class="fa-solid fa-credit-card text-red-300"></i>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-3">
+                        <a href="#contact-detail" class="block rounded-2xl bg-red-600 hover:bg-red-500 text-center font-bold py-3 transition shadow-lg shadow-red-900/30">Yêu cầu tư vấn mua xe</a>
+                        <a href="index.html#quote" class="block rounded-2xl border border-white/10 text-center font-semibold py-3 hover:bg-white/5 transition">Đặt lịch lái thử</a>
+                    </div>
+                </section>
+
+                <section class="rounded-3xl bg-slate-900/95 border border-white/10 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm uppercase tracking-[0.24em] text-red-300">Thông số nổi bật</p>
+                            <h2 class="text-2xl font-bold mt-2">Từng chi tiết được kiểm soát</h2>
+                        </div>
+                    </div>
+                    <div id="featureList" class="grid gap-2 text-sm"></div>
+                </section>
+
+                <section id="contact-detail" class="rounded-3xl bg-gradient-to-br from-red-600 to-orange-500 p-6 text-white">
+                    <p class="text-xs uppercase tracking-[0.24em] text-red-100">Tư vấn chuyên gia</p>
+                    <h2 class="text-2xl font-bold mt-2">Đội ngũ sẽ gửi báo giá nhanh</h2>
+                    <p class="text-sm text-red-50/90 mt-2">Lựa chọn màu, giải pháp trả góp, và lịch lái thử sẽ được hỗ trợ ngay trong vòng 30 phút.</p>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><i class="fa-solid fa-check mr-2"></i>Miễn phí tư vấn chọn xe</li>
+                        <li><i class="fa-solid fa-check mr-2"></i>Thủ tục đăng ký nhanh</li>
+                        <li><i class="fa-solid fa-check mr-2"></i>Hỗ trợ yêu cầu lái thử</li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+
+        <section class="mt-8 rounded-3xl bg-slate-900 border border-white/10 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.24em] text-red-300">Khám phá thêm</p>
+                    <h2 class="text-2xl font-bold mt-2">Các mẫu xe nổi bật khác</h2>
+                </div>
+            </div>
+            <div id="relatedGrid" class="grid md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- Khung Bong Bóng Tư Vấn + Back To Top -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-center gap-3">
+        <button id="backToTopBtn" onclick="scrollToTop()" class="w-12 h-12 rounded-full bg-white text-blue-600 border border-slate-200 flex items-center justify-center shadow-lg transition-all duration-300 translate-y-10 opacity-0 pointer-events-none hover:-translate-y-1 hover:bg-slate-50">
+            <i class="fa-solid fa-arrow-up text-lg"></i>
+        </button>
+
+        <button onclick="toggleChatWindow()" class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xl shadow-blue-500/30 transition-all duration-300 hover:scale-110 relative group">
+            <i class="fa-solid fa-comment-dots text-2xl group-hover:hidden"></i>
+            <i class="fa-solid fa-xmark text-2xl hidden group-hover:block"></i>
+            <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
+        </button>
+
+        <div id="chatWindow" class="fixed bottom-24 right-6 w-[360px] md:w-[380px] h-[550px] bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden transition-all duration-300 scale-95 opacity-0 pointer-events-none origin-bottom-right">
+            <div class="bg-blue-600 p-5 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5 text-xs text-blue-100/80"><i class="fa-solid fa-circle-info"></i><span>Hỗ trợ trực tuyến</span></div>
+                    <button onclick="toggleChatWindow()" class="text-white/80 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <h3 class="text-2xl font-bold mt-2">Xin chào! 👋</h3>
+                <p class="text-xs text-blue-100 mt-2 leading-relaxed">Chào bạn! THỊNH VƯỢNG PHÁT có thể giúp gì cho bạn? Hotline miễn phí: 1800 1588 (8h - 22h)</p>
+            </div>
+            <div class="flex-1 bg-slate-50 p-5 flex flex-col justify-between">
+                <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm text-center my-auto">
+                    <h4 class="font-bold text-slate-800 text-base">Hãy bắt đầu trò chuyện</h4>
+                    <p class="text-xs text-slate-500 mt-1">Chúng tôi thường trả lời ngay khi được hỏi</p>
+                    <div class="flex items-center justify-center -space-x-2 my-5">
+                        <img src="https://i.pravatar.cc/100?u=tech1" class="w-9 h-9 rounded-full border-2 border-white object-cover">
+                        <img src="https://i.pravatar.cc/100?u=tech2" class="w-9 h-9 rounded-full border-2 border-white object-cover">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500 text-white border-2 border-white text-[11px] font-bold flex items-center justify-center">+3</div>
+                    </div>
+                    <button onclick="startConversation()" class="w-full py-3 rounded-full border border-blue-600 text-blue-600 font-bold text-sm flex items-center justify-center gap-2 hover:bg-blue-50 transition-all"><i class="fa-solid fa-paper-plane text-xs"></i>Hội thoại mới</button>
+                </div>
+                <div class="text-center pt-2 border-t border-slate-200/60 text-[10px] text-slate-400 tracking-wide flex items-center justify-center gap-1"><i class="fa-solid fa-shield-halved text-blue-500 text-[9px]"></i><span>ONCUSTOMER POWERED BY TVP</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const formatPrice = (value) => new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
+
+        const fallbackProducts = [
+            // TRANG 1
+            {
+                id: 1, brand: 'TAILG', tenXe: 'TAILG F52', loaiXe: 'Xe Điện', giaBan: 21000000, discountPrice: 21000000, dungTich: 'Pin 60V', tieuHao: '60km/sạc', cc: 0,
+                anh: 'assets/xe/TAILG F52.png', gallery: ['assets/xe/TAILG F52.png'], badge: 'Xe Điện', description: 'TAILG F52 sở hữu động cơ mạnh mẽ, khả năng di chuyển linh hoạt trong đô thị.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp 0%",
+                specs: { "Động cơ": "800W", "Quãng đường": "60km/sạc", "Tốc độ": "45km/h", "Ắc quy": "60V-20Ah", "Trọng lượng": "85kg" },
+                features: ["Đèn LED siêu sáng", "Khóa chống trộm", "Cốp xe rộng rãi"],
+                colors: [{name: "Đen", code: "#1e293b", img: "assets/xe/TAILG F52.png"}, {name: "Trắng", code: "#f8fafc", img: "assets/xe/TAILG F52.png"}]
+            },
+            {
+                id: 2, brand: 'TAILG', tenXe: 'TAILG G71', loaiXe: 'Xe Điện', giaBan: 20650000, discountPrice: 20650000, dungTich: 'Pin 60V', tieuHao: '60km/sạc', cc: 0,
+                anh: 'assets/xe/TAILG G71.png', gallery: ['assets/xe/TAILG G71.png'], badge: 'Xe Điện', description: 'TAILG G71 sở hữu động cơ mạnh mẽ, khả năng di chuyển linh hoạt trong đô thị.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp linh hoạt",
+                specs: { "Động cơ": "800W", "Quãng đường": "60km/sạc", "Tốc độ": "45km/h", "Ắc quy": "60V-20Ah", "Tải trọng": "150kg" },
+                features: ["Màn hình LCD", "Phanh đĩa an toàn", "Chống nước IPX6"],
+                colors: [{name: "Xám", code: "#64748b", img: "assets/xe/TAILG G71.png"}, {name: "Đỏ", code: "#dc2626", img: "assets/xe/TAILG G71.png"}]
+            },
+            {
+                id: 3, brand: 'DK Bike', tenXe: 'DK Bike Roma', loaiXe: 'Xe Điện', giaBan: 22000000, discountPrice: 22000000, dungTich: 'Pin 60V', tieuHao: '60km/sạc', cc: 0,
+                anh: 'assets/xe/DK Bike Roma.jpg', gallery: ['assets/xe/DK Bike Roma.jpg'], badge: 'Xe Điện', description: 'DK Bike Roma với phong cách thời trang, sang trọng, rất được ưa chuộng.',
+                warranty: "3 năm / 30.000 km", financing: "Hỗ trợ trả góp",
+                specs: { "Động cơ": "1000W", "Quãng đường": "70km/sạc", "Tốc độ": "50km/h", "Ắc quy": "60V-20Ah", "Đèn": "Full LED" },
+                features: ["Thiết kế Vespa cổ điển", "Sạc nhanh", "Cổng sạc USB"],
+                colors: [{name: "Xanh ngọc", code: "#14b8a6", img: "assets/xe/DK Bike Roma.jpg"}, {name: "Đen bóng", code: "#0f172a", img: "assets/xe/DK Bike Roma.jpg"}]
+            },
+            {
+                id: 4, brand: 'WeeZee', tenXe: 'WeeZee PLUS 2', loaiXe: 'Xe Điện', giaBan: 15500000, discountPrice: 15500000, dungTich: 'Pin 48V', tieuHao: '50km/sạc', cc: 0,
+                anh: 'assets/xe/WeeZee PLUS 2.jpg', gallery: ['assets/xe/WeeZee PLUS 2.jpg'], badge: 'Xe Điện', description: 'Xe điện WeeZee nhỏ gọn, tiết kiệm, giải pháp di chuyển kinh tế.',
+                warranty: "2 năm / 20.000 km", financing: "Trả góp lãi suất thấp",
+                specs: { "Động cơ": "500W", "Quãng đường": "50km/sạc", "Tốc độ": "35km/h", "Ắc quy": "48V-12Ah", "Trọng lượng": "60kg" },
+                features: ["Giỏ xe tiện lợi", "Khung thép chịu lực", "Yên xe êm ái"],
+                colors: [{name: "Trắng", code: "#f1f5f9", img: "assets/xe/WeeZee PLUS 2.jpg"}, {name: "Xanh dương", code: "#3b82f6", img: "assets/xe/WeeZee PLUS 2.jpg"}]
+            },
+            // TRANG 2
+            {
+                id: 5, brand: 'Honda', tenXe: 'CHALY 50 căm', loaiXe: 'Xe 50cc', giaBan: 17000000, discountPrice: 17000000, dungTich: '50cc', tieuHao: '1.3L/100km', cc: 50,
+                anh: 'assets/xe/chaly.webp', gallery: ['assets/xe/chaly.webp'], badge: 'Xe 50cc', description: 'Mẫu xe CHALY 50cc huyền thoại, thiết kế nhỏ gọn, bền bỉ theo thời gian.',
+                warranty: "2 năm / 20.000 km", financing: "Trả góp thủ tục nhanh",
+                specs: { "Động cơ": "4 thì, 50cc", "Tiêu hao": "1.3L/100km", "Phanh": "Cơ", "Bình xăng": "3.5L", "Khởi động": "Điện/Đạp" },
+                features: ["Thiết kế tối giản", "Dễ sửa chữa", "Phù hợp học sinh"],
+                colors: [{name: "Vàng", code: "#eab308", img: "assets/xe/chaly.webp"}, {name: "Kem", code: "#fef3c7", img: "assets/xe/chaly.webp"}]
+            },
+            {
+                id: 6, brand: 'Honda', tenXe: 'CREA', loaiXe: 'Xe 50cc', giaBan: 21700000, discountPrice: 21700000, dungTich: '50cc', tieuHao: '1.5L/100km', cc: 50,
+                anh: 'assets/xe/CREA.jpg', gallery: ['assets/xe/CREA.jpg'], badge: 'Xe 50cc', description: 'Xe ga CREA 50cc kiểu dáng thời trang, vận hành êm ái cho học sinh.',
+                warranty: "2 năm / 20.000 km", financing: "Trả góp linh hoạt",
+                specs: { "Động cơ": "4 thì, 50cc", "Tiêu hao": "1.5L/100km", "Phanh": "CBS", "Bình xăng": "4.5L", "Trọng lượng": "80kg" },
+                features: ["Cốp để đồ lớn", "Kiểu dáng retro", "Đèn pha tròn"],
+                colors: [{name: "Kem", code: "#fef3c7", img: "assets/xe/CREA.jpg"}, {name: "Xanh mint", code: "#a7f3d0", img: "assets/xe/CREA.jpg"}]
+            },
+            {
+                id: 7, brand: 'Honda', tenXe: 'CUP 81', loaiXe: 'Xe 50cc', giaBan: 17000000, discountPrice: 17000000, dungTich: '50cc', tieuHao: '1.2L/100km', cc: 50,
+                anh: 'assets/xe/CUP 81.jpg', gallery: ['assets/xe/CUP 81.jpg'], badge: 'Xe 50cc', description: 'CUP 81 phong cách cổ điển, động cơ 50cc tiết kiệm nhiên liệu tối đa.',
+                warranty: "2 năm / 20.000 km", financing: "Trả góp hỗ trợ 0%",
+                specs: { "Động cơ": "4 thì, 50cc", "Tiêu hao": "1.2L/100km", "Phanh": "Cơ", "Bình xăng": "3.5L", "Khởi động": "Điện" },
+                features: ["Siêu tiết kiệm xăng", "Bền bỉ", "Thiết kế không lỗi mốt"],
+                colors: [{name: "Đen", code: "#1e293b", img: "assets/xe/CUP 81.jpg"}, {name: "Xanh rêu", code: "#166534", img: "assets/xe/CUP 81.jpg"}]
+            },
+            {
+                id: 8, brand: 'Honda', tenXe: 'CUP 81 VICTORIA', loaiXe: 'Xe 50cc', giaBan: 18800000, discountPrice: 18800000, dungTich: '50cc', tieuHao: '1.3L/100km', cc: 50,
+                anh: 'assets/xe/CUP 81 VICTORIA.jpg', gallery: ['assets/xe/CUP 81 VICTORIA.jpg'], badge: 'Xe 50cc', description: 'Phiên bản nâng cấp Victoria với màu sắc đa dạng, lựa chọn hoàn hảo cho học sinh.',
+                warranty: "2 năm / 20.000 km", financing: "Trả góp linh hoạt",
+                specs: { "Động cơ": "4 thì, 50cc", "Tiêu hao": "1.3L/100km", "Phanh": "Cơ", "Bình xăng": "3.5L", "Khởi động": "Điện" },
+                features: ["Màu sắc trẻ trung", "Đèn pha sáng", "Yên xe êm"],
+                colors: [{name: "Đỏ", code: "#dc2626", img: "assets/xe/CUP 81 VICTORIA.jpg"}, {name: "Trắng", code: "#f8fafc", img: "assets/xe/CUP 81 VICTORIA.jpg"}]
+            },
+            // TRANG 3
+            {
+                id: 9, brand: 'Honda', tenXe: 'Vision Cổ Điển 2024', loaiXe: 'Xe Tay Ga', giaBan: 36612000, discountPrice: 39500000, dungTich: '110cc', tieuHao: '1.85L/100km', cc: 110,
+                anh: 'assets/xe/CREA.jpg', gallery: ['assets/xe/CREA.jpg'], badge: 'Bán Chạy', description: 'Phiên bản Retro thanh lịch, động cơ eSP thông minh thế hệ mới tiết kiệm xăng.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp 0%", specs: { "Động cơ": "eSP 110cc" }
+            },
+            {
+                id: 10, brand: 'Honda', tenXe: 'Lead 125 Fi', loaiXe: 'Xe Tay Ga', giaBan: 40297000, discountPrice: 42000000, dungTich: '125cc', tieuHao: '2.16L/100km', cc: 125,
+                anh: 'assets/xe/WeeZee PLUS 2.jpg', gallery: ['assets/xe/WeeZee PLUS 2.jpg'], badge: 'Gia đình', description: 'Huyền thoại cốp siêu rộng 37 lít tiện dụng cho cả gia đình, động cơ eSP+ bốc khỏe.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp linh hoạt", specs: { "Động cơ": "eSP+ 125cc" }
+            },
+            {
+                id: 11, brand: 'Suzuki', tenXe: 'Burgman 125cc', loaiXe: 'Xe Tay Ga', giaBan: 48600000, discountPrice: 38600000, dungTich: '125cc', tieuHao: '1.96L/100km', cc: 125,
+                anh: 'assets/xe/TAILG F52.png', gallery: ['assets/xe/TAILG F52.png'], badge: 'Mới 2026', description: 'Phong cách Scooter đường trường châu Âu bệ vệ, bám đường đầm chắc thoải mái.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp 0%", specs: { "Động cơ": "CVT 125cc" }
+            },
+            {
+                id: 12, brand: 'Honda', tenXe: 'ADV350', loaiXe: 'Xe Tay Ga', giaBan: 165990000, discountPrice: 166000000, dungTich: '330cc', tieuHao: '3.68L/100km', cc: 350,
+                anh: 'assets/xe/TAILG G71.png', gallery: ['assets/xe/TAILG G71.png'], badge: 'Adventure', description: 'Xe ga phân khối lớn địa hình hầm hố, giảm xóc Showa êm ái, sẵn sàng đi tour xa.',
+                warranty: "3 năm / 30.000 km", financing: "Hỗ trợ trả góp", specs: { "Động cơ": "330cc Pkl" }
+            },
+           // --- TRANG 4: CÁC DÒNG XE SỐ ĐÔ THỊ & THỂ THAO HOT ---
+            {
+                id: 13, brand: 'Honda', tenXe: 'Honda Wave Alpha 110cc', loaiXe: 'Xe Số', giaBan: 18500000, discountPrice: 18200000, dungTich: '110cc', tieuHao: '1.72L/100km', cc: 110,
+                anh: 'assets/xe/wave.webp', badge: 'Bán Chạy', description: 'Vua xe số đô thị, thiết kế thon gọn, động cơ 110cc vận hành bền bỉ và cực kỳ tiết kiệm nhiên liệu.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp nhanh chóng",
+                specs: { "Động cơ": "4 thì, 1 xy-lanh", "Dung tích tích": "110cc", "Hộp số": "4 số tròn", "Bình xăng": "3.7L", "Trọng lượng": "97kg" },
+                features: ["Thiết kế thon gọn", "Ổ khóa đa năng 3 trong 1", "Đèn pha luôn sáng"]
+            },
+            {
+                id: 14, brand: 'Yamaha', tenXe: 'Yamaha Sirius Fi', loaiXe: 'Xe Số', giaBan: 22000000, discountPrice: 21500000, dungTich: '115cc', tieuHao: '1.65L/100km', cc: 115,
+                anh: 'assets/xe/sirius.webp', badge: 'Mới 2026', description: 'Thiết kế góc cạnh cá tính, trang bị công nghệ phun xăng điện tử Fi giúp tối ưu hóa lượng nhiên liệu tiêu thụ.',
+                warranty: "3 năm / 30.000 km", financing: "Hỗ trợ trả góp 0%",
+                specs: { "Động cơ": "SOHC, Phun xăng điện tử", "Dung tích": "115cc", "Phanh": "Đĩa trước", "Bình xăng": "4.0L", "Trọng lượng": "98kg" },
+                features: ["Phun xăng điện tử Fi", "Kiểu dáng thể thao", "Mâm đúc đầm chắc"]
+            },
+            {
+                id: 15, brand: 'Honda', tenXe: 'Honda Future 125 Fi', loaiXe: 'Xe Số', giaBan: 32500000, discountPrice: 31500000, dungTich: '125cc', tieuHao: '1.54L/100km', cc: 125,
+                anh: 'assets/xe/future.jpg', badge: 'Premium', description: 'Dòng xe số cao cấp với cụm đèn pha LED, kiểu dáng lịch lãm, đẳng cấp và cốp xe rộng rãi tiện dụng.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp duyệt hồ sơ 15p",
+                specs: { "Động cơ": "125cc, PGM-FI", "Tiêu hao": "1.54L/100km", "Đèn pha": "LED", "Bình xăng": "4.6L", "Cốp xe": "Để vừa mũ bảo hiểm" },
+                features: ["Đèn pha LED cao cấp", "Cốp U-box rộng rãi", "Thiết kế mặt nạ sang trọng"]
+            },
+            {
+                id: 16, brand: 'Yamaha', tenXe: 'Yamaha Exciter 155 VVA', loaiXe: 'Xe Côn Tay', giaBan: 48000000, discountPrice: 46500000, dungTich: '155cc', tieuHao: '2.09L/100km', cc: 155,
+                anh: 'assets/xe/exciter.webp', badge: 'Thể Thao', description: 'Cỗ máy côn tay đường phố mạnh mẽ với công nghệ van biến thiên VVA, bộ ly hợp chống trượt mượt mà.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp chỉ cần CCCD",
+                specs: { "Động cơ": "155cc, Van biến thiên VVA", "Công suất": "17.7 mã lực", "Hộp số": "6 cấp", "Côn": "Tay (Slipper Clutch)", "Trọng lượng": "121kg" },
+                features: ["Công nghệ van biến thiên VVA", "Khóa thông minh Smartkey", "Cổng sạc 12V tiện lợi"]
+            },
+
+            // --- TRANG 5: CÁC MẪU XE GA THỜI TRANG ĐƯỢC YÊU THÍCH ---
+            {
+                id: 17, brand: 'Honda', tenXe: 'Honda Sh Mode 125cc', loaiXe: 'Xe Tay Ga', giaBan: 58000000, discountPrice: 57000000, dungTich: '125cc', tieuHao: '2.12L/100km', cc: 125,
+                anh: 'assets/xe/shmode.webp', badge: 'Sang Trọng', description: 'Kiểu dáng châu Âu thon gọn tôn dáng, trang bị phanh ABS an toàn cùng cổng sạc tiện lợi phía trước.',
+                warranty: "3 năm / 30.000 km", financing: "Trả góp lãi suất thấp",
+                specs: { "Động cơ": "eSP+ 4 van thế hệ mới", "Dung tích": "125cc", "Phanh": "ABS 1 kênh trước", "Khóa": "Smartkey", "Trọng lượng": "116kg" },
+                features: ["Khung sườn dập thế hệ mới eSAF", "Phanh ABS chống trượt", "Hộc đồ trước tích hợp USB"]
+            },
+            {
+                id: 18, brand: 'Yamaha', tenXe: 'Yamaha Grande Hybrid', loaiXe: 'Xe Tay Ga', giaBan: 46000000, discountPrice: 45000000, dungTich: '125cc', tieuHao: '1.66L/100km', cc: 125,
+                anh: 'assets/xe/grande.webp', badge: 'Tiết Kiệm', description: 'Nữ hoàng tiết kiệm xăng dòng xe ga, động cơ Blue Core Hybrid trợ lực mượt mà, cốp rộng 27 lít.',
+                warranty: "3 năm / 30.000 km", financing: "Không giữ cà vẹt gốc",
+                specs: { "Động cơ": "Blue Core Hybrid", "Tiêu hao": "1.66L/100km (Siêu kiệm)", "Cốp xe": "27 Lít", "Nắp bình xăng": "Phía trước tiện lợi", "Trọng lượng": "100kg" },
+                features: ["Hệ thống ngắt động cơ tạm thời", "Khóa Smartkey an toàn", "Trợ lực điện Hybrid"]
+            },
+            {
+                id: 19, brand: 'Yamaha', tenXe: 'Yamaha Janus Limited', loaiXe: 'Xe Tay Ga', giaBan: 29000000, discountPrice: 28500000, dungTich: '125cc', tieuHao: '1.87L/100km', cc: 125,
+                anh: 'assets/xe/janus.webp', badge: 'Gen Z', description: 'Mẫu xe ga nhỏ gọn, trọng lượng siêu nhẹ, thiết kế trẻ trung rất được các bạn sinh viên ưa chuộng.',
+                warranty: "3 năm / 30.000 km", financing: "Hỗ trợ sinh viên trả góp",
+                specs: { "Động cơ": "Blue Core 125cc", "Trọng lượng": "97kg (Siêu nhẹ)", "Bình xăng": "4.2L", "Hệ thống đèn": "Đèn định vị LED", "Chiều cao yên": "770mm" },
+                features: ["Trọng lượng siêu nhẹ dễ dắt", "Thiết kế thanh lịch phong cách trẻ", "Động cơ Blue Core êm ái"]
+            },
+            {
+                id: 20, brand: 'Honda', tenXe: 'Honda Vario 125cc', loaiXe: 'Xe Tay Ga', giaBan: 42000000, discountPrice: 41000000, dungTich: '125cc', tieuHao: '2.20L/100km', cc: 125,
+                anh: 'assets/xe/vario.webp', badge: 'Cá Tính', description: 'Mẫu xe tay ga nhập khẩu góc cạnh hầm hố, trang bị khóa thông minh Smartkey và đồng hồ full LCD.',
+                warranty: "3 năm tại showroom", financing: "Trả góp thủ tục nhanh",
+                specs: { "Động cơ": "Liquid Cooled, 4-Stroke", "Dung tích": "125cc", "Đồng hồ": "Full LCD điện tử", "Lốp": "Không săm bản rộng", "Khóa": "Smartkey" },
+                features: ["Màn hình hiển thị Full LCD", "Cổng sạc USB tiện ích", "Thiết kế hầm hố cá tính"]
+            }
+        ];
+
+        let products = fallbackProducts;
+
+        async function init(){
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                products = data;
+            } catch (error) {
+                console.warn('Không tải được data.json, dùng dữ liệu fallback.', error);
+                products = fallbackProducts;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = Number(urlParams.get('id')) || 1;
+            const product = products.find(item => item.id === productId) || products[0];
+
+            document.title = `${product.tenXe} | THỊNH VƯỢNG PHÁT`;
+            document.getElementById('brandLabel').innerText = product.brand || '';
+            document.getElementById('productName').innerText = product.tenXe || '';
+            document.getElementById('productType').innerText = product.loaiXe || '';
+            document.getElementById('badge').innerText = product.badge || '';
+            document.getElementById('description').innerText = product.description || '';
+            document.getElementById('price').innerText = formatPrice(product.discountPrice || 0);
+            document.getElementById('oldPrice').innerText = formatPrice(product.giaBan || 0);
+            document.getElementById('summaryType').innerText = product.loaiXe || '';
+            document.getElementById('warranty').innerText = product.warranty || '3 năm';
+            document.getElementById('financing').innerText = product.financing || 'Hỗ trợ linh hoạt';
+
+            // Render Color Picker
+            const colorPicker = document.getElementById('colorPicker');
+            const colorNameDisplay = document.getElementById('selectedColorName');
+            if (product.colors && product.colors.length > 0) {
+                colorPicker.innerHTML = product.colors.map((color, index) => `
+                    <button 
+                        onclick="updateBikeColor('${color.img}', '${color.name}', this)"
+                        class="w-10 h-10 rounded-full border-2 ${index === 0 ? 'border-red-500 scale-110' : 'border-white/20'} transition-all hover:scale-110"
+                        style="background-color: ${color.code}"
+                        title="${color.name}"
+                    ></button>
+                `).join('');
+                colorNameDisplay.innerText = `Màu: ${product.colors[0].name}`;
+            } else {
+                colorPicker.parentElement.classList.add('hidden');
+            }
+
+            // Render Specs Table
+            const specsTable = document.getElementById('specsTable');
+            if (product.specs) {
+                specsTable.innerHTML = Object.entries(product.specs).map(([key, value]) => `
+                    <div class="py-3 flex justify-between gap-4">
+                        <span class="text-slate-400 text-sm">${key}</span>
+                        <span class="text-white text-sm font-medium text-right">${value}</span>
+                    </div>
+                `).join('');
+            }
+
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = product.colors?.[0]?.img || product.gallery?.[0] || product.anh;
+            mainImage.alt = product.tenXe || '';
+
+            const thumbnails = product.gallery?.length ? product.gallery : [product.anh];
+            document.getElementById('thumbnailList').innerHTML = thumbnails.map((image, index) => `
+                <button class="thumbnail rounded-xl overflow-hidden border ${index === 0 ? 'border-red-400 ring-2 ring-red-400/60' : 'border-white/10'} bg-slate-950/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-lg hover:shadow-black/30" onclick="document.getElementById('mainImage').src='${image}'; this.parentElement.querySelectorAll('.thumbnail').forEach(btn => btn.classList.remove('border-red-400','ring-2','ring-red-400/60')); this.classList.add('border-red-400','ring-2','ring-red-400/60');">
+                    <img src="${image}" alt="${product.tenXe} ${index + 1}" class="w-full h-20 object-cover">
+                </button>
+            `).join('');
+
+            document.getElementById('featureList').innerHTML = (product.features || []).map(feature => `
+                <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 flex items-center gap-3"><i class="fa-solid fa-check text-red-300"></i><span>${feature}</span></div>
+            `).join('');
+
+            const related = products.filter(item => item.id !== product.id).slice(0,4);
+            document.getElementById('relatedGrid').innerHTML = related.map(item => `
+                <article class="rounded-2xl bg-slate-800 border border-white/10 overflow-hidden">
+                    <img src="${item.anh}" alt="${item.tenXe}" class="w-full h-36 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-slate-400">
+                            <span>${item.brand}</span>
+                            <span>${item.loaiXe}</span>
+                        </div>
+                        <h3 class="mt-2 font-bold text-white">${item.tenXe}</h3>
+                        <p class="mt-2 text-sm text-slate-300">${item.description.slice(0, 70)}...</p>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-bold text-red-300">${formatPrice(item.discountPrice)}</span>
+                            <a href="detail.html?id=${item.id}" class="text-xs font-semibold text-white bg-red-600 px-3 py-1.5 rounded-full">Xem</a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function updateBikeColor(img, name, el) {
+            document.getElementById('mainImage').src = img;
+            document.getElementById('selectedColorName').innerText = `Màu: ${name}`;
+            document.querySelectorAll('#colorPicker button').forEach(btn => {
+                btn.classList.remove('border-red-500', 'scale-110');
+                btn.classList.add('border-white/20');
+            });
+            el.classList.add('border-red-500', 'scale-110');
+            el.classList.remove('border-white/20');
+            document.querySelectorAll('.thumbnail').forEach(btn => btn.classList.remove('border-red-400','ring-2','ring-red-400/60'));
+        }
+
+        init();
+        window.addEventListener('load', init);
+    </script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+                backToTopBtn.style.pointerEvents = 'auto';
+            } else {
+                backToTopBtn.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+                backToTopBtn.style.pointerEvents = 'none';
+            }
+        });
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        
+        function toggleChatWindow() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.classList.contains('scale-95')) {
+                chatWindow.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+            } else {
+                chatWindow.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+            }
+        }
+        function startConversation() { alert("Cảm ơn bạn! Hệ thống đang kết nối với tư vấn viên khu vực gần nhất..."); }
+    </script>
+</body>
+</html>
